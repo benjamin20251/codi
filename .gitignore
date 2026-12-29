@@ -1,0 +1,9 @@
+# La firma de la app es secreta: con ella cualquiera podría hacerse pasar por Codi
+app/firma.jks
+app/firma.txt
+*.jks
+# Se bajan o se fabrican solos
+app/herramientas/
+__pycache__/
+codi.apk
+version.json

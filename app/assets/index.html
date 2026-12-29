@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Codi</title><style>
+:root{--f:#0e1116;--p:#171c24;--p2:#202733;--l:#2c3543;--t:#e8edf4;--t2:#9aa7b8;--a:#5ee0a0;--m:ui-monospace,"Roboto Mono",monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}
+body{background:var(--f);color:var(--t);font:16px/1.5 Roboto,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}.o{display:none!important}
+header{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--l)}header .n{flex:1;min-width:0;padding:0 4px}header b{display:block;font-size:17px;line-height:21px}
+header small{display:block;color:var(--t2);font-size:12px;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}.ic:active{background:var(--p2)}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;overflow-y:auto;padding:14px 14px 20px;overscroll-behavior:contain}
+.yo{margin:14px 0 14px 40px;padding:10px 14px;background:var(--p2);border-radius:16px 16px 4px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ia{margin:8px 0 6px;overflow-wrap:anywhere}.ia p{margin:0 0 10px}.ia h3{font-size:17px;margin:14px 0 6px}.ia ul,.ia ol{margin:0 0 10px;padding-left:22px}
+.ia code{font:14px var(--m);background:var(--p2);border-radius:5px;padding:1px 5px}
+.ia table{border-collapse:collapse;display:block;overflow-x:auto;margin-bottom:10px}.ia td,.ia th{border:1px solid var(--l);padding:4px 8px}
+.cod{margin:8px 0 14px;border:1px solid var(--l);border-radius:12px;overflow:hidden;background:#0a0d12}.cod .c{display:flex;align-items:center;gap:2px;background:var(--p);padding:0 4px 0 12px;font-size:13px;color:var(--t2)}
+.cod .c span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cod .c button{padding:9px 10px;color:var(--t);border-radius:8px}.cod .c .v{color:var(--a);font-weight:600}
+.cod pre{margin:0;padding:12px;overflow-x:auto;font:13.5px/1.5 var(--m);white-space:pre;-webkit-user-select:text;user-select:text}
+.k{color:#ff8fa3}.s{color:#a5e075}.u{color:#7d8aa0;font-style:italic}.d{color:#f5c26b}.f{color:#7cc7ff}
+.pie{display:flex;gap:4px;color:var(--t2);font-size:13px;margin-bottom:12px;align-items:center}.pie button{padding:7px 10px;border-radius:8px;border:1px solid var(--l);color:var(--t)}.pie span{margin-left:6px}
+details{margin:0 0 10px;color:var(--t2);font-size:14px;border-left:2px solid var(--l);padding-left:10px}details div{white-space:pre-wrap}
+.pt::after{content:"▍";color:var(--a);animation:p 1s steps(2) infinite}@keyframes p{50%{opacity:0}}
+footer{padding:8px 10px 10px;border-top:1px solid var(--l)}.caja{display:flex;align-items:flex-end;background:var(--p);border:1px solid var(--l);border-radius:20px;padding:2px}
+textarea{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--t);font:inherit;resize:none;max-height:38vh;padding:10px 4px}
+#env{background:var(--a);color:#06251a;border-radius:16px;margin:1px}#env:disabled{opacity:.35}
+.op{display:flex;gap:6px;margin:0 2px 8px;overflow-x:auto}.ch{border:1px solid var(--l);border-radius:14px;padding:5px 12px;font-size:14px;color:var(--t2);white-space:nowrap;flex:none}.ch.si{background:#123226;border-color:#2c7d58;color:var(--a)}
+.vacio{max-width:460px;margin:7vh auto 0}.vacio h1{font-size:25px;line-height:1.25;margin:0 0 6px}.vacio p{color:var(--t2);margin:0 0 18px}.ej{display:block;width:100%;text-align:left;border:1px solid var(--l);background:var(--p);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.hoja{position:fixed;inset:0;background:var(--f);z-index:5;overflow-y:auto;padding:0 16px 30px}.hoja .tit{display:flex;align-items:center;position:sticky;top:0;background:var(--f);margin:0 -10px;padding:6px 0;font-size:19px;font-weight:600}
+.mod{border:1.5px solid var(--l);background:var(--p);border-radius:16px;padding:14px;margin-bottom:12px}.mod.r{border-color:#2c7d58}.mod h3{margin:0;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mod p{margin:4px 0 12px;color:var(--t2);font-size:14.5px;line-height:1.4}
+.et{font-size:12px;font-weight:600;color:var(--a);background:#123226;border-radius:7px;padding:2px 8px}.et.no{color:#f5c26b;background:#352a14}
+.bt{border-radius:12px;padding:11px 18px;background:var(--a);color:#06251a;font-weight:600;margin-right:8px}.bt.s2{background:var(--p2);color:var(--t);font-weight:500}.bt:disabled{opacity:.4}
+.ba{height:10px;border-radius:5px;background:var(--p2);overflow:hidden;margin:14px 0 8px}.ba i{display:block;height:100%;background:var(--a);width:0;transition:width .4s}
+.fila{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--l)}.fila button:first-child{flex:1;text-align:left;padding:14px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aj{padding:14px 0;border-bottom:1px solid var(--l)}.aj small{display:block;color:var(--t2);line-height:1.4;margin:3px 0 10px}
+#ver{position:fixed;inset:0;z-index:8;background:var(--f);display:grid;align-content:center;padding:20px}#ver .mod{margin:0 auto;max-width:460px;width:100%;padding:20px}#ver h3{font-size:20px}
+.gr{font-size:14px;color:var(--t2);margin:18px 0 8px}
+#av{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--t);color:#111;border-radius:12px;padding:9px 16px;z-index:9;max-width:88%}
+.err{border:1px solid #6d3438;background:#2a1719;border-radius:12px;padding:11px 14px;margin:10px 0}
+#adj{display:flex;align-items:center;font-size:14px;color:var(--a);padding:2px 6px 8px}#adj span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#adj button{padding:4px 10px}
+</style></head><body>
+<header><button class="ic" id="bl" aria-label="Conversaciones"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<div class="n"><b>Codi</b><small id="es"></small></div>
+<button class="ic" id="bn" aria-label="Nueva conversación"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="ic" id="ba" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.500"/><circle cx="8" cy="16" r="2.500"/></svg></button></header>
+<main id="m"></main>
+<footer><div class="op" id="op"></div><div id="adj" class="o"><span></span><button aria-label="Quitar archivo">✕</button></div>
+<div class="caja"><button class="ic" id="cl" aria-label="Adjuntar archivo"><svg viewBox="0 0 24 24"><path d="m20 11-8.500 8.500a5 5 0 0 1-7-7L13 4a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400L14.500 7"/></svg></button>
+<textarea id="t" rows="1" placeholder="Pide código…"></textarea><button class="ic" id="env" aria-label="Enviar"></button></div></footer>
+<div id="hoja" class="hoja o"></div><div id="ver" class="o"></div><div id="av" class="o"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const h=s=>{const d=document.createElement('template');d.innerHTML=s.trim();return d.content.firstElementChild};
+const FLECHA='<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>', ALTO='<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.500" fill="currentColor"/></svg>';
+const SIS='Eres Codi, un programador experto que funciona dentro del teléfono de la persona, sin internet. Responde en el idioma en que te escriben, con palabras sencillas.\n'
++'Al escribir código: entrega el programa completo y listo para ejecutar, nunca trozos con «…» ni partes por rellenar; pon cada archivo en un solo bloque de código con su lenguaje; cuida los casos límite (vacío, cero, texto con tildes); usa solo bibliotecas que existen. Las páginas web van en un único archivo HTML con su CSS y su JavaScript dentro, sin enlaces externos.\n'
++'Al corregir: di en una frase cuál era el fallo y da el código entero ya arreglado.\nDespués del código explica en pocas líneas cómo se usa. Si no estás seguro de algo, dilo.';
+const SISCH='Eres Codi, un asistente amable que funciona dentro del teléfono, sin internet. Contesta en el idioma en que te hablan, corto, natural y directo. Si no sabes algo o depende de información de hoy, dilo en vez de inventarlo.';
+const modelo=()=>(E.modelos||[]).find(m=>m.id===(E.activo||E.elegido))||{};
+let D={charlas:[],pensar:false}, C=null, E={}, viva=null, adj=null, hojaDe='', abajo=true;
+try{D=Object.assign(D,JSON.parse(Codi.cargar()||'{}'))}catch(e){}
+let tg=0; const guardar=()=>{clearTimeout(tg);tg=setTimeout(()=>Codi.guardarTodo(JSON.stringify(D)),300)};
+const aviso=t=>{const a=$('#av');a.textContent=t;a.classList.remove('o');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.add('o'),2200)};
+const gb=b=>(b/1e9).toFixed(1).replace('.',',')+' GB';
+
+// ---------- texto con formato y código en colores
+const PAL='abstract and as assert async await break case catch class const continue def default del do elif else enum except export extends extern false False final finally fn for from fun func function global if implements import in instanceof interface is lambda let local loop match mod module mut namespace new nil None nonlocal not null or package pass private protected public pub raise return self static struct super switch then this throw throws trait true True try type typeof undefined use using val var void when where while with yield int float double bool boolean char string String long echo end begin select insert update delete create table'.split(' ');
+function colores(c,l){
+  const num=/^(py|python|sh|bash|ruby|rb|yaml|yml|toml|r|perl)$/.test(l), sql=/sql|lua/.test(l);
+  const re=new RegExp('("""[\\s\\S]*?"""|\'\'\'[\\s\\S]*?\'\'\'|`(?:\\\\.|[^`\\\\])*`|"(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\')|('+(num?'#[^\\n]*':sql?'--[^\\n]*':'\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/|<!--[\\s\\S]*?-->')+')|\\b(\\d[\\w.]*)\\b|([A-Za-z_]\\w*)(\\s*\\()?','g');
+  let o='',i=0,m;
+  while((m=re.exec(c))){o+=X(c.slice(i,m.index));i=re.lastIndex;
+    if(m[1])o+=`<span class="s">${X(m[1])}</span>`;else if(m[2])o+=`<span class="u">${X(m[2])}</span>`;else if(m[3])o+=`<span class="d">${m[3]}</span>`;
+    else{const p=PAL.includes(m[4])||(sql&&PAL.includes(m[4].toLowerCase()));o+=(p?`<span class="k">${m[4]}</span>`:m[5]?`<span class="f">${m[4]}</span>`:m[4])+(m[5]||'')}}
+  return o+X(c.slice(i));
+}
+const linea=s=>X(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'$1 ($2)');
+function prosa(t){
+  let o='',li='',p=[];const fp=()=>{if(p.length)o+='<p>'+p.map(linea).join('<br>')+'</p>';p=[]},fl=()=>{if(li)o+=`</${li}>`;li=''};
+  const L=t.split('\n');
+  for(let i=0;i<L.length;i++){const s=L[i];let m;
+    if(!s.trim()){fp();if(!/^\s*([-*•]|\d+[.)])\s/.test(L[i+1]||''))fl();continue}
+    if((m=s.match(/^#{1,6}\s+(.*)/))){fp();fl();o+=`<h3>${linea(m[1])}</h3>`;continue}
+    if(/^\s*\|.*\|\s*$/.test(s)&&/^\s*\|[\s:|-]+\|\s*$/.test(L[i+1]||'')){fp();fl();const f=r=>r.trim().slice(1,-1).split('|');o+='<table><tr>'+f(s).map(c=>`<th>${linea(c.trim())}</th>`).join('')+'</tr>';i+=2;for(;i<L.length&&/^\s*\|/.test(L[i]);i++)o+='<tr>'+f(L[i]).map(c=>`<td>${linea(c.trim())}</td>`).join('')+'</tr>';i--;o+='</table>';continue}
+    if((m=s.match(/^\s*(?:([-*•])|\d+[.)])\s+(.*)/))){fp();const w=m[1]?'ul':'ol';if(li!==w){fl();o+=`<${w}>`;li=w}o+=`<li>${linea(m[2])}</li>`;continue}
+    if(/^\s*([-*_])\1{2,}\s*$/.test(s)){fp();fl();continue}
+    if(li&&/^\s{2,}/.test(s)){o+=linea(s.trim())+'<br>';continue}
+    fl();p.push(s)}
+  fp();fl();return o;
+}
+const EXT={python:'py',py:'py',javascript:'js',js:'js',typescript:'ts',html:'html',css:'css',java:'java',kotlin:'kt',c:'c',cpp:'cpp','c++':'cpp',csharp:'cs','c#':'cs',go:'go',rust:'rs',php:'php',ruby:'rb',bash:'sh',sh:'sh',sql:'sql',json:'json',lua:'lua',xml:'xml',yaml:'yml',dart:'dart',swift:'swift'};
+function trozos(t){                                       // parte la respuesta en texto y bloques de código
+  const r=[];let i=0;const re=/(^|\n)[ \t]*(```+|~~~+)([^\n`]*)\n/g;let m;
+  while((m=re.exec(t))){const a=m.index+m[1].length;if(a>i)r.push({t:t.slice(i,a)});
+    const f=new RegExp('(^|\\n)[ \\t]*'+m[2][0].replace('`','\\`')+'{'+m[2].length+',}[ \\t]*(?=\\n|$)','g');f.lastIndex=Math.max(0,re.lastIndex-1);const e=f.exec(t);
+    const fin=e?e.index:t.length;r.push({c:t.slice(re.lastIndex,Math.max(re.lastIndex,fin)),l:(m[3].trim().split(/[\s:{]/)[0]||'').toLowerCase(),ok:!!e});
+    i=e?f.lastIndex:t.length;re.lastIndex=i;if(!e)break}
+  if(i<t.length)r.push({t:t.slice(i)});return r;
+}
+function pintar(el,t,fin){
+  const T=trozos(t);
+  T.forEach((x,i)=>{let n=el.children[i];const firma=(x.l||'')+'|'+(x.c!==undefined?x.c.length+(x.ok||fin?'!':''):x.t.length);
+    if(n&&n.dataset.f===firma)return;
+    let q;if(x.t!==undefined)q=h(`<div>${prosa(x.t)}</div>`);
+    else{q=h(`<div class="cod"><div class="c"><span>${X(x.l||'código')}</span></div><pre>${colores(x.c,x.l)}</pre></div>`);
+      if(x.ok||fin){const b=q.querySelector('.c');const add=(n2,f,v)=>{const y=h(`<button class="${v||''}">${n2}</button>`);y.onclick=f;b.append(y)};
+        const web=/^(html|htm|svg)$/.test(x.l)||/^\s*<!doctype html/i.test(x.c), js=/^(js|javascript)$/.test(x.l);
+        if(web||js)add('▶ Probar',()=>Codi.probar(web?x.c:'<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font-family:sans-serif"><script>'+x.c.replace(/<\/script/gi,'<\\/script')+'<\/script>'),'v');
+        add('Copiar',()=>{Codi.copiar(x.c);aviso('Copiado')});add('Guardar',()=>Codi.guardar((web?'index':'programa')+'.'+(EXT[x.l]||'txt'),x.c))}
+      const v=n&&n.querySelector&&n.querySelector('pre');if(v)requestAnimationFrame(()=>q.querySelector('pre').scrollLeft=v.scrollLeft)}
+    q.dataset.f=firma;if(n)el.replaceChild(q,n);else el.append(q)});
+  while(el.children.length>T.length)el.lastChild.remove();
+}
+
+// ---------- conversación
+const M=$('#m');M.addEventListener('scroll',()=>{abajo=M.scrollHeight-M.scrollTop-M.clientHeight<60});
+const bajar=()=>{if(abajo)M.scrollTop=M.scrollHeight};
+const EJ=['Haz un juego de la serpiente en una página web para el móvil','Escribe un programa en Python que ordene mis fotos por fecha','Explícame qué es una función con un ejemplo corto','Haz una calculadora bonita en HTML'];
+const EJCH=['Dame tres ideas de cena rápida con huevos y papas','Cuéntame algo curioso del espacio','Ayúdame a escribir un mensaje para felicitar a alguien','Traduce al inglés: mañana voy a llegar un poco tarde'];
+function dibujar(){
+  M.innerHTML='';if(!C||!C.m.length){const ch=modelo().charla, v=h(ch?'<div class="vacio"><h1>¿De qué hablamos?</h1><p>Respuestas rápidas para charlar. Para programar, cambia al modelo de código. Todo ocurre en tu teléfono.</p></div>':'<div class="vacio"><h1>¿Qué programamos?</h1><p>Escribe lo que quieres o adjunta un archivo con código. Todo ocurre en tu teléfono.</p></div>');
+    (ch?EJCH:EJ).forEach(e=>{const b=h(`<button class="ej">${e}</button>`);b.onclick=()=>{$('#t').value=e;crecer();$('#t').focus()};v.append(b)});M.append(v);return}
+  C.m.forEach((x,i)=>uno(x,i));abajo=true;bajar();
+}
+function uno(x,i){
+  if(x.r==='yo'){M.append(h(`<div class="yo">${x.a?`<b>📎 ${X(x.a.n)}</b>\n`:''}${X(x.t)}</div>`));return null}
+  const g=h('<div><div class="pe"></div><div class="ia"></div><div class="pie"></div></div>');M.append(g);
+  if(x.p)g.querySelector('.pe').append(h(`<details><summary>Lo que pensó</summary><div>${X(x.p)}</div></details>`));
+  pintar(g.querySelector('.ia'),x.t||'',true);if(x.e)g.querySelector('.ia').append(h(`<div class="err">${X(x.e)}</div>`));
+  const ul=i===C.m.length-1,p=g.querySelector('.pie');const add=(n,f)=>{const b=h(`<button>${n}</button>`);b.onclick=f;p.append(b)};
+  if(ul){if(x.corte)add('Continuar',()=>preguntar('Continúa exactamente donde te quedaste, sin repetir lo anterior.'));add('Repetir',()=>{if(viva)return;C.m.pop();responder()})}
+  if(x.v)p.append(h(`<span>${x.v.toFixed(1).replace('.',',')} palabras/s aprox.</span>`));if(!p.children.length)p.remove();return g;
+}
+const entera=x=>x.a?`Archivo «${x.a.n}»:\n\`\`\`\n${x.a.t}\n\`\`\`\n\n${x.t}`:x.t;
+function preguntar(t){
+  t=t.trim();if(!t&&!adj)return;if(viva)return;
+  if(E.estado!=='listo'){if(!tieneModelo())return ajustes('modelos');Codi.encender(E.elegido);aviso('Preparando la IA…');esperando=t;return}
+  if(!C){C={id:Date.now(),n:t.slice(0,60)||adj.n,m:[]};D.charlas.unshift(C)}
+  C.m.push({r:'yo',t:t||'Revisa este archivo: explica qué hace y corrige los fallos.',...(adj?{a:adj}:{})});adj=null;verAdj();$('#t').value='';crecer();responder();
+}
+let esperando='';
+const tieneModelo=()=>(E.modelos||[]).some(m=>m.id===E.elegido&&m.listo);
+function responder(quitar=0){
+  dibujar();const ch=!!modelo().charla, piensa=D.pensar&&modelo().piensa;
+  // Lo que cabe: ~3 letras por token, dejando sitio para la respuesta
+  const hueco=E.contexto*(piensa?0.45:0.6)*3;let suma=0,L=[];
+  for(let i=C.m.length-1;i>=0;i--){const c=entera(C.m[i]);suma+=c.length;if(L.length&&suma>hueco)break;L.unshift({role:C.m[i].r==='yo'?'user':'assistant',content:c})}
+  L=L.slice(quitar);while(L.length>1&&L[0].role!=='user')L.shift();
+  if(L.length===1&&L[0].content.length>hueco)aviso('Es muy largo: puede que no quepa entero');
+  const x={r:'ia',t:'',p:''};C.m.push(x);const g=h('<div><div class="pe"></div><div class="ia pt"></div></div>');g.firstChild.innerHTML='<p style="color:var(--t2);margin:8px 0 0">Leyendo tu mensaje…</p>';M.append(g);abajo=true;bajar();
+  viva={x,g,quitar,n:0,charla:C,id:0};boton();
+  Codi.preguntar(JSON.stringify({messages:[{role:'system',content:ch?SISCH:SIS},...L],stream:true,temperature:piensa?0.6:ch?0.5:0.2,top_p:0.9,top_k:20,min_p:0.05,repeat_penalty:1.0,max_tokens:Math.round(E.contexto*(piensa?0.6:0.45)),timings_per_token:false,chat_template_kwargs:{enable_thinking:!!piensa}}));
+}
+let sucio=0;
+function empieza(id){if(viva)viva.id=id}
+function trozo(id,s){
+  if(!viva||(viva.id&&viva.id!==id))return;let d;try{d=JSON.parse(s)}catch(e){return}
+  const c=(d.choices||[])[0]||{},q=c.delta||{},x=viva.x;
+  if(q.reasoning_content)x.p+=q.reasoning_content;if(q.content){x.t+=q.content;const z=x.t.indexOf('</think>');if(z>=0)x.t=x.t.slice(z+8).trimStart()}     // algún modelo deja escapar lo que pensabaif(c.finish_reason==='length')x.corte=true;
+  if(d.timings&&d.timings.predicted_per_second)x.v=d.timings.predicted_per_second*0.75;
+  // Las IA pequeñas a veces se quedan repitiendo lo mismo: se corta y se avisa
+  if(x.t.length-(viva.visto||0)>400){viva.visto=x.t.length;const f=x.t.slice(-90);let k=0,i=x.t.length;while((i=x.t.lastIndexOf(f,i-1))>=0&&x.t.length-i<2600)k++;if(k>=4){x.e='Me estaba repitiendo y paré. Pulsa «Repetir» o explícalo de otra forma.';Codi.parar()}}
+  if(!sucio)sucio=setTimeout(()=>{sucio=0;if(viva)enVivo()},x.t.length>4000?350:120);
+}
+function enVivo(){const{x,g}=viva;if(viva.charla!==C)return;const p=g.querySelector('.pe');p.innerHTML=!x.p?'':`<details ${x.t?'':'open'}><summary>${x.t?'Lo que pensó':'Pensando…'}</summary><div>${X(x.t?x.p:x.p.slice(-600))}</div></details>`;pintar(g.querySelector('.ia'),x.t,false);bajar()}
+function cerrar(){const v=viva;viva=null;clearTimeout(sucio);sucio=0;if(!v.x.p)delete v.x.p;guardar();boton();if(v.charla===C){const a=abajo,y=M.scrollTop;dibujar();if(!a)M.scrollTop=y}}
+function fin(id){if(!viva||(viva.id&&viva.id!==id))return;if(!viva.x.t&&!viva.x.p)viva.x.e='Respuesta detenida.';cerrar()}
+function fallo(id,cod,m){
+  if(!viva||(viva.id&&viva.id!==id))return;
+  if(/exceed|context/i.test(m)&&viva.quitar<40&&viva.charla.m.length>2){const q=viva.quitar+2;viva.charla.m.pop();viva=null;return responder(q)}
+  viva.x.e=/exceed|context/i.test(m)?'Es demasiado largo para la memoria de la IA. Envía solo la parte del código que importa.':'La IA se detuvo. Si vuelve a pasar, cierra otras apps o usa un modelo más pequeño en Ajustes.';cerrar();
+}
+function boton(){const b=$('#env');b.innerHTML=viva?ALTO:FLECHA;b.setAttribute('aria-label',viva?'Parar':'Enviar');b.disabled=!viva&&!$('#t').value.trim()&&!adj}
+function crecer(){const t=$('#t');t.style.height='auto';t.style.height=t.scrollHeight+'px';boton()}
+$('#t').oninput=crecer;$('#env').onclick=()=>viva?Codi.parar():preguntar($('#t').value);
+$('#cl').onclick=()=>Codi.abrir();
+function archivo(n,t){const max=E.contexto*0.5*3;if(t.length>max){t=t.slice(0,max);aviso('Archivo largo: solo leeré el principio')}adj={n,t};verAdj()}
+function verAdj(){$('#adj').classList.toggle('o',!adj);if(adj)$('#adj span').textContent='📎 '+adj.n;boton()}
+$('#adj button').onclick=()=>{adj=null;verAdj()};
+function nueva(){if(viva)Codi.parar();C=null;dibujar();opciones();$('#t').focus()}
+$('#bn').onclick=nueva;$('#bl').onclick=()=>lista();$('#ba').onclick=()=>ajustes();
+function opciones(){const p=modelo(),o=$('#op'),L=(E.modelos||[]).filter(m=>m.listo);o.innerHTML='';$('#t').placeholder=p.charla?'Escribe un mensaje…':'Pide código…';
+  o.classList.toggle('o',L.length<2&&!p.piensa);
+  // con dos o más modelos bajados, se cambia de uno a otro desde aquí
+  if(L.length>1)L.forEach(m=>{const b=h(`<button class="ch ${m.id===p.id?'si':''}">${m.charla?'💬':'💻'} ${X(m.nombre.split(' · ')[0])}</button>`);b.onclick=()=>{if(m.id===p.id)return;if(viva)return aviso('Espera a que termine la respuesta');if(E.estado!=='listo'&&E.estado!=='apagado'&&E.estado!=='error')return;Codi.encender(m.id);setTimeout(mirar,200)};o.append(b)});
+  if(!p.piensa)return;
+  const b=h(`<button class="ch ${D.pensar?'si':''}">🧠 Pensar más ${D.pensar?'· sí, tarda más':''}</button>`);b.onclick=()=>{D.pensar=!D.pensar;guardar();opciones()};o.append(b)}
+
+// ---------- pantallas
+function hoja(n,tit){hojaDe=n;const H=$('#hoja');H.innerHTML=`<div class="tit"><button class="ic" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>${tit}</div>`;H.classList.remove('o');H.querySelector('.ic').onclick=atras;return H}
+function atras(){if(!$('#ver').classList.contains('o'))return false;if(!hojaDe)return false;if(hojaDe==='inicio')return false;hojaDe='';$('#hoja').classList.add('o');return true}
+function lista(){const H=hoja('lista','Conversaciones');if(!D.charlas.length)H.append(h('<p style="color:var(--t2)">Todavía no hay ninguna.</p>'));
+  D.charlas.forEach(c=>{const f=h(`<div class="fila"><button>${X(c.n)}</button><button class="ic" aria-label="Borrar">🗑</button></div>`);const[a,b]=f.children;
+    a.onclick=()=>{if(viva&&viva.charla!==c)Codi.parar();C=c;atras();dibujar()};
+    b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='¿Sí?';setTimeout(()=>{delete b.dataset.s;b.textContent='🗑'},2500);return}if(viva&&viva.charla===c)Codi.parar();D.charlas=D.charlas.filter(q=>q!==c);if(C===c){C=null;dibujar()}guardar();f.remove()};H.append(f)})}
+function tarjeta(m){
+  const ocu=['bajando','comprobando','cargando','midiendo'].includes(E.estado), act=E.activo===m.id&&E.estado==='listo';
+  const c=h(`<div class="mod ${m.recomendado?'r':''}"><h3>${X(m.nombre)} ${act?'<span class="et">En uso</span>':m.recomendado?'<span class="et">El mejor para tu teléfono</span>':!m.cabe?'<span class="et no">Pide más memoria</span>':''}</h3><p>${X(m.nota)}<br>Ocupa ${gb(m.bytes)}${m.parte&&!m.listo?` · bajado ${Math.floor(m.parte*100/m.bytes)} %`:''}</p></div>`);
+  const add=(t,f,s)=>{const b=h(`<button class="bt ${s?'s2':''}" ${ocu?'disabled':''}>${t}</button>`);b.onclick=f;c.append(b)};
+  if(!m.listo)add(m.parte?'Seguir la descarga':'Descargar',()=>{if(Codi.conDatos()&&!c.dataset.s){c.dataset.s=1;aviso('Estás con datos móviles. Pulsa otra vez para bajar '+gb(m.bytes));return}Codi.bajar(m.id);setTimeout(mirar,200)});
+  else{if(!act)add('Usar este',()=>{Codi.encender(m.id);setTimeout(mirar,200)});if(!act)add('Borrar',ev=>{const b=ev.target;if(!b.dataset.s){b.dataset.s=1;b.textContent='¿Borrar?';return}Codi.borrar(m.id);firma='';mirar()},1)}
+  return c}
+// ---------- versión nueva de la app
+function nuevaVersion(){                                    // tapa la app hasta actualizar; si la descarga falla, deja seguir
+  const a=E.act||{},v=$('#ver');if(!a.fase||a.fase===saltada){v.classList.add('o');v.innerHTML='';return}
+  if(viva&&v.classList.contains('o'))return;
+  const T={hay:'Hay una versión nueva de Codi',bajando:'Descargando la versión nueva…',permiso:'Falta un permiso',instalando:'Confirma la instalación',error:'No se pudo actualizar'}[a.fase];
+  const P={hay:`Tienes la ${a.mia} y ya está la ${a.version}. Tus modelos y conversaciones se conservan.`,bajando:'Son pocos megas.',permiso:'Android pide que autorices a Codi a instalar su actualización. Actívalo y vuelve atrás.',instalando:'Acepta el aviso de Android. Si Google Play Protect pregunta, toca «Analizar». Al terminar, abre Codi otra vez.',error:a.mensaje}[a.fase];
+  const f=a.fase+a.version+a.mensaje;if(v.dataset.f!==f||v.classList.contains('o')){v.dataset.f=f;v.classList.remove('o');
+    v.innerHTML=`<div class="mod r"><h3>${X(T)}</h3><p>${X(P)}</p>${a.fase==='hay'&&a.novedades?`<p style="white-space:pre-wrap;color:var(--t)">${X(a.novedades)}</p>`:''}${a.fase==='bajando'?'<div class="ba"><i></i></div>':`<button class="bt">${{hay:'Actualizar',permiso:'Dar permiso',instalando:'Volver a pedirlo',error:'Reintentar'}[a.fase]}</button>`}${a.fase==='error'?'<button class="bt s2">Seguir así</button>':''}</div>`;
+    const b=v.querySelectorAll('button');if(b[0])b[0].onclick=()=>{Codi.actualizar();setTimeout(mirar,200)};if(b[1])b[1].onclick=()=>{saltada='error';nuevaVersion()}}
+  if(a.fase!=='error')saltada='';
+  const i=v.querySelector('.ba i');if(i)i.style.width=a.hecho*100/Math.max(1,a.total)+'%'}
+let saltada='';
+function progreso(H){
+  const T={bajando:'Descargando '+(E.mensaje||''),comprobando:'Comprobando que bajó bien…',cargando:'Preparando la IA…',midiendo:E.mensaje}[E.estado];
+  if(T){const p=E.estado==='bajando'||E.estado==='comprobando'?E.hecho/Math.max(1,E.total):1;H.append(h(`<div class="mod r" id="pr"><h3>${X(T)}</h3><div class="ba"><i style="width:${p*100}%"></i></div><p>${E.estado==='bajando'?`${gb(E.hecho)} de ${gb(E.total)}. Puedes salir de la app: sigue sola.`:E.estado==='midiendo'?'Tarda un par de minutos.':'Unos segundos…'}</p><button class="bt s2">Cancelar</button></div>`));H.querySelector('#pr button').onclick=()=>{Codi.apagar();setTimeout(mirar,300)}}
+  if(E.estado==='error')H.append(h(`<div class="err">${X(E.mensaje)}</div>`))}
+function inicio(){const H=hoja('inicio','');H.querySelector('.tit').remove();H.append(h(`<div style="padding:8vh 0 14px"><h1 style="font-size:28px;line-height:1.2;margin:0 0 8px">Una IA dentro de tu teléfono</h1><p style="color:var(--t2);margin:0">Elige una y descárgala una sola vez, mejor con wifi. Después funciona sin internet y lo que escribas no sale de aquí.</p></div>`));
+  progreso(H);const r=E.modelos.find(m=>m.recomendado), q=E.modelos.find(m=>m.charla);if(E.estado!=='bajando'){H.append(h('<div class="gr">Para programar</div>'),tarjeta(r));if(q)H.append(h('<div class="gr">Para hablar rápido</div>'),tarjeta(q))}const o=h('<div class="o"></div>');E.modelos.filter(m=>m!==r&&m!==q).forEach(m=>o.append(tarjeta(m)));const b=h('<button class="bt s2">Ver otros modelos</button>');b.onclick=()=>{o.classList.remove('o');b.remove()};H.append(b,o)}
+function ajustes(){const H=hoja('ajustes','Ajustes');progreso(H);[[0,'Para programar'],[1,'Para hablar rápido']].forEach(([c,n])=>{const L=E.modelos.filter(m=>+m.charla===c).sort((a,b)=>b.listo-a.listo||b.recomendado-a.recomendado);if(L.length)H.append(h(`<div class="gr">${n}</div>`),...L.map(tarjeta))});
+  const listo=E.estado==='listo';const v=h(`<div class="aj">Velocidad<small>Usa ${E.hilos} núcleos del procesador.${E.medida?'<br>'+X(E.medida):' Codi puede probar varias opciones y quedarse con la más rápida en tu teléfono.'}</small><button class="bt s2" ${listo?'':'disabled'}>Buscar lo más rápido</button></div>`);v.querySelector('button').onclick=()=>{Codi.medir(E.activo);setTimeout(mirar,200)};H.append(v);
+  const l=h(`<div class="aj">Ahorrar memoria<small>Evita que Android cierre la IA. Responde algo más despacio. Se aplica al volver a encender la IA.</small><button class="ch ${E.ligero?'si':''}">${E.ligero?'Activado':'Desactivado'}</button></div>`);l.querySelector('button').onclick=()=>{Codi.ligero(!E.ligero);firma='';mirar()};H.append(l);
+  if(listo){const a=h('<div class="aj">Apagar la IA<small>Libera la memoria. Se enciende sola cuando preguntes.</small><button class="bt s2">Apagar</button></div>');a.querySelector('button').onclick=()=>{Codi.apagar();setTimeout(mirar,300)};H.append(a)}
+  const n=h(`<div class="aj">Versión ${X(E.act.mia)}<small>${X(E.act.mensaje||'Codi mira sola si hay una nueva cuando la abres con internet.')}</small><button class="bt s2">Buscar actualización</button></div>`);n.querySelector('button').onclick=()=>{saltada='';Codi.buscarVersion();setTimeout(mirar,1500)};H.append(n);
+  H.append(h(`<p style="color:var(--t2);font-size:14px">Memoria del teléfono: ${E.ram.toFixed(1).replace('.',',')} GB. Es una IA pequeña: revisa el código importante antes de usarlo.</p>`))}
+let firma='',primera=true;
+function mirar(){
+  try{E=JSON.parse(Codi.estado())}catch(e){return}if(!E.modelos)return;
+  $('#es').textContent={listo:((E.modelos.find(m=>m.id===E.activo)||{}).nombre||'')+' · sin internet',bajando:`Bajando ${Math.floor(E.hecho*100/Math.max(1,E.total))} %`,comprobando:'Comprobando…',cargando:'Preparando la IA…',midiendo:'Midiendo la velocidad…',error:'Hay un problema: mira Ajustes',apagado:'Apagada: se enciende al preguntar'}[E.estado]||'';
+  const hay=E.modelos.some(m=>m.listo), q=hay?'':'inicio';
+  if(primera){primera=false;dibujar();opciones();boton();if(hay&&E.estado==='apagado'&&tieneModelo())Codi.encender(E.elegido)}
+  const f=JSON.stringify([E.estado,E.activo,E.ligero,E.hilos,E.medida,E.mensaje,E.act.fase?'':E.act.mensaje,E.modelos.map(m=>m.listo)]);nuevaVersion();
+  if(f!==firma){firma=f;opciones();if(!viva&&(!C||!C.m.length))dibujar();if(hojaDe==='ajustes'){const y=$('#hoja').scrollTop;ajustes();$('#hoja').scrollTop=y}else if(!hay)inicio();else if(hojaDe==='inicio'&&E.estado==='listo'){hojaDe='';$('#hoja').classList.add('o')}else if(hojaDe==='inicio')inicio();
+    if(E.estado==='error'&&esperando){$('#t').value=esperando;crecer();esperando='';ajustes()}}
+  else if($('#pr')&&(E.estado==='bajando'||E.estado==='comprobando')){$('#pr i').style.width=E.hecho*100/Math.max(1,E.total)+'%';if(E.estado==='bajando')$('#pr p').textContent=`${gb(E.hecho)} de ${gb(E.total)}. Puedes salir de la app: sigue sola.`}
+  if(E.estado==='listo'&&esperando){const t=esperando;esperando='';preguntar(t)}
+}
+mirar();setInterval(mirar,700);
+</script></body></html>
