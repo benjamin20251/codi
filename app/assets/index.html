@@ -35,6 +35,7 @@ textarea{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--t);fo
 #ver{position:fixed;inset:0;z-index:8;background:var(--f);display:grid;align-content:center;padding:20px}#ver .mod{margin:0 auto;max-width:460px;width:100%;padding:20px}#ver h3{font-size:20px}
 .gr{font-size:14px;color:var(--t2);margin:18px 0 8px}
 #av{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--t);color:#111;border-radius:12px;padding:9px 16px;z-index:9;max-width:88%}
+.junta{border:1.5px solid #2c7d58;background:var(--p);border-radius:14px;padding:12px 14px;margin:4px 0 12px}.junta b,.junta small{display:block}.junta small{color:var(--t2);margin:2px 0 10px;line-height:1.4}.junta .bt{padding:9px 13px;margin-right:6px}
 .err{border:1px solid #6d3438;background:#2a1719;border-radius:12px;padding:11px 14px;margin:10px 0}
 #adj{display:flex;align-items:center;font-size:14px;color:var(--a);padding:2px 6px 8px}#adj span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#adj button{padding:4px 10px}
 </style></head><body>
@@ -97,16 +98,40 @@ function trozos(t){                                       // parte la respuesta 
     i=e?f.lastIndex:t.length;re.lastIndex=i;if(!e)break}
   if(i<t.length)r.push({t:t.slice(i)});return r;
 }
-function pintar(el,t,fin){
+// La IA a veces da el HTML, el CSS y el JavaScript por separado: aquí se juntan en una sola página que funciona
+const LOCAL='(?!["\']?(?:https?:|\\/\\/))';
+const ENLACE=new RegExp('<link\\b(?=[^>]*stylesheet)[^>]*\\bhref='+LOCAL+'[^>]*>','gi'), GUION=new RegExp('<script\\b[^>]*\\bsrc='+LOCAL+'[^>]*>\\s*<\\/script>','gi');
+function tipo(x){const l=x.l.replace(/^.*\./,'');if(/^(html?|svg)$/.test(l)||/^\s*<!doctype html|^\s*<html/i.test(x.c))return'html';if(l==='css')return'css';if(/^(js|javascript|mjs)$/.test(l))return'js';
+  return !l&&/^\s*(\/\*[\s\S]*?\*\/\s*)?[.#*:@\w][^{}<>();=]*\{\s*[\w-]+\s*:[^{}]*\}/.test(x.c)?'css':''}
+function partes(t){const P={html:[],css:[],js:[]};trozos(t||'').forEach(x=>{const k=x.c!==undefined&&tipo(x);if(k)P[k].push(x.c)});return P}
+function une(h0,css,js,otra){                            // otra: el HTML viene de un mensaje anterior
+  let s=h0;const enl=s.search(ENLACE)>=0, gui=s.search(GUION)>=0;
+  if(css.length&&(otra||enl||!/<style\b/i.test(s))){s=s.replace(ENLACE,'');const c='<style>\n'+css.join('\n')+'\n</style>\n',i=s.search(/<\/head>/i);s=i>=0?s.slice(0,i)+c+s.slice(i):/<body\b/i.test(s)?s.replace(/<body\b/i,m=>c+m):c+s}
+  if(js.length&&(otra||gui||!/<script\b(?![^>]*\bsrc=)/i.test(s))){s=s.replace(GUION,'');const c=js.map(j=>'<script>\n'+j.replace(/<\/script/gi,'<\\/script')+'\n<\/script>\n').join(''),i=s.toLowerCase().lastIndexOf('</body>');s=i>=0?s.slice(0,i)+c+s.slice(i):s+'\n'+c}
+  return /<html\b|<!doctype/i.test(s)?s:'<!DOCTYPE html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'+s;
+}
+function pagina(L,i){                                     // la página que forma el mensaje i, o null si no hay nada que juntar
+  const P=partes(L[i].t);let html=P.html,css=P.css,js=P.js,otra=false;
+  if(!html.length){if(!css.length&&!js.length)return null;
+    for(let j=i-1;j>=0&&!html.length;j--)if(L[j].r==='ia'){const Q=partes(L[j].t);if(Q.html.length){html=Q.html;css=Q.css.concat(css);if(!js.length)js=Q.js;otra=true}}
+    if(!html.length)return null}
+  const h1=html.find(x=>/<html\b|<!doctype|<body\b/i.test(x))||html.slice().sort((a,b)=>b.length-a.length)[0], s=une(h1,css,js,otra);
+  const junta=css.some(c=>s.includes(c)&&!h1.includes(c))||js.some(c=>s.includes(c.replace(/<\/script/gi,'<\\/script'))&&!h1.includes(c));
+  return junta?{s,de:c=>html.includes(c)?une(c,css,js,otra):s,html:h1}:null;
+}
+function nombre(x,pg){                                    // el nombre que usa el HTML, para que los archivos sueltos también se encuentren
+  const k=tipo(x), m=pg&&(k==='css'?pg.html.match(/<link\b(?=[^>]*stylesheet)[^>]*\bhref=["']?(?!https?:|\/\/)([^"'\s>]+)/i):k==='js'?pg.html.match(/<script\b[^>]*\bsrc=["']?(?!https?:|\/\/)([^"'\s>]+)/i):null);
+  return m?m[1].split(/[?#]/)[0].split('/').pop():k==='html'?'index.html':k==='css'?'style.css':k==='js'?'script.js':'programa.'+(EXT[x.l]||'txt')}
+function pintar(el,t,fin,pg){
   const T=trozos(t);
   T.forEach((x,i)=>{let n=el.children[i];const firma=(x.l||'')+'|'+(x.c!==undefined?x.c.length+(x.ok||fin?'!':''):x.t.length);
     if(n&&n.dataset.f===firma)return;
     let q;if(x.t!==undefined)q=h(`<div>${prosa(x.t)}</div>`);
     else{q=h(`<div class="cod"><div class="c"><span>${X(x.l||'código')}</span></div><pre>${colores(x.c,x.l)}</pre></div>`);
       if(x.ok||fin){const b=q.querySelector('.c');const add=(n2,f,v)=>{const y=h(`<button class="${v||''}">${n2}</button>`);y.onclick=f;b.append(y)};
-        const web=/^(html|htm|svg)$/.test(x.l)||/^\s*<!doctype html/i.test(x.c), js=/^(js|javascript)$/.test(x.l);
-        if(web||js)add('▶ Probar',()=>Codi.probar(web?x.c:'<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font-family:sans-serif"><script>'+x.c.replace(/<\/script/gi,'<\\/script')+'<\/script>'),'v');
-        add('Copiar',()=>{Codi.copiar(x.c);aviso('Copiado')});add('Guardar',()=>Codi.guardar((web?'index':'programa')+'.'+(EXT[x.l]||'txt'),x.c))}
+        const k=tipo(x), web=k==='html', js=k==='js';
+        if(web||js||pg&&k)add('▶ Probar',()=>Codi.probar(pg&&k?pg.de(x.c):web?x.c:'<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font-family:sans-serif"><script>'+x.c.replace(/<\/script/gi,'<\\/script')+'<\/script>'),'v');
+        add('Copiar',()=>{Codi.copiar(x.c);aviso('Copiado')});add('Guardar',()=>Codi.guardar(nombre(x,pg),x.c))}
       const v=n&&n.querySelector&&n.querySelector('pre');if(v)requestAnimationFrame(()=>q.querySelector('pre').scrollLeft=v.scrollLeft)}
     q.dataset.f=firma;if(n)el.replaceChild(q,n);else el.append(q)});
   while(el.children.length>T.length)el.lastChild.remove();
@@ -126,7 +151,10 @@ function uno(x,i){
   if(x.r==='yo'){M.append(h(`<div class="yo">${x.a?`<b>📎 ${X(x.a.n)}</b>\n`:''}${X(x.t)}</div>`));return null}
   const g=h('<div><div class="pe"></div><div class="ia"></div><div class="pie"></div></div>');M.append(g);
   if(x.p)g.querySelector('.pe').append(h(`<details><summary>Lo que pensó</summary><div>${X(x.p)}</div></details>`));
-  pintar(g.querySelector('.ia'),x.t||'',true);if(x.e)g.querySelector('.ia').append(h(`<div class="err">${X(x.e)}</div>`));
+  const pg=pagina(C.m,i);pintar(g.querySelector('.ia'),x.t||'',true,pg);
+  if(pg){const j=h('<div class="junta"><b>Página completa</b><small>Junta el HTML, el CSS y el JavaScript en un solo archivo.</small><button class="bt">▶ Probar</button><button class="bt s2">Guardar</button><button class="bt s2">Copiar</button></div>'),[a,b,c]=j.querySelectorAll('button');
+    a.onclick=()=>Codi.probar(pg.s);b.onclick=()=>Codi.guardar('index.html',pg.s);c.onclick=()=>{Codi.copiar(pg.s);aviso('Copiado')};g.querySelector('.ia').append(j)}
+  if(x.e)g.querySelector('.ia').append(h(`<div class="err">${X(x.e)}</div>`));
   const ul=i===C.m.length-1,p=g.querySelector('.pie');const add=(n,f)=>{const b=h(`<button>${n}</button>`);b.onclick=f;p.append(b)};
   if(ul){if(x.corte)add('Continuar',()=>preguntar('Continúa exactamente donde te quedaste, sin repetir lo anterior.'));add('Repetir',()=>{if(viva)return;C.m.pop();responder()})}
   if(x.v)p.append(h(`<span>${x.v.toFixed(1).replace('.',',')} palabras/s aprox.</span>`));if(!p.children.length)p.remove();return g;
